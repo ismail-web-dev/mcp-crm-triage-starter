@@ -1,0 +1,30 @@
+{
+  "name": "mcp-crm-triage-starter",
+  "version": "1.0.0",
+  "description": "Lightweight Model Context Protocol (MCP) starter server for B2B CRM lead qualification and AI workflow triage.",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "start": "node dist/index.js"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "ai-automation",
+    "crm",
+    "revops",
+    "typescript"
+  ],
+  "author": "Rao Ismail",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.24.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  }
+}

@@ -1,0 +1,58 @@
+# MCP CRM Triage Starter
+
+Lightweight **Model Context Protocol (MCP)** starter server in Node.js and TypeScript for B2B CRM lead qualification, context summarization, and human-in-the-loop follow-up drafting.
+
+Built by **Rao Ismail** | [ismailspace.cloud](https://ismailspace.cloud)
+
+## Problem Solved for B2B Agencies & SaaS Ops
+
+B2B agencies and RevOps teams lose hours every week copying inbound lead notes between forms, Slack, and CRMs like HubSpot or GoHighLevel. Brittle webhook chains break silently when fields change, and unguarded AI bots risk sending off-brand replies.
+
+This starter demonstrates a clean, typed MCP pattern where AI assistants read structured CRM state, score leads deterministically, and queue follow-up drafts for human approval.
+
+## Architecture
+
+```text
+MCP Client (Claude / Cursor / Custom Agent)
+   │  stdio (JSON-RPC)
+   ▼
+mcp-crm-triage-starter (src/index.ts)
+   ├── qualify_lead             -> Deterministic scoring + tier routing
+   ├── summarize_lead_context   -> Structured signals + handoff readiness
+   └── draft_crm_followup       -> Queues draft for human review (no auto-send)
+   │
+   ▼
+CRM Adapter (src/crm-adapter.ts)
+   ├── mock mode (default, zero secrets)
+   └── REST adapter via CRM_API_BASE_URL + CRM_API_TOKEN
+```
+
+## Quick Start
+
+```bash
+git clone https://github.com/ismail-web-dev/mcp-crm-triage-starter.git
+cd mcp-crm-triage-starter
+npm install
+npm run build
+```
+
+Run the MCP server over `stdio`:
+
+```bash
+npm start
+```
+
+## Environment Variables
+
+Copy `.env.example` to `.env` if connecting a live CRM endpoint. By default, the server runs in safe `mock` mode with sample leads (`lead-101`, `lead-102`) and zero external credentials.
+
+| Variable | Default | Description |
+| :--- | :--- | :--- |
+| `CRM_PROVIDER` | `mock` | Adapter mode (`mock`, `hubspot`, or `gohighlevel`) |
+| `CRM_API_BASE_URL` | `https://api.example-crm.local/v1` | Base URL for live CRM REST endpoint |
+| `CRM_API_TOKEN` | _(empty)_ | Bearer token for live CRM requests |
+| `MIN_QUALIFIED_SCORE` | `70` | Minimum score required to mark a lead qualified |
+
+## License
+
+MIT
