@@ -27,6 +27,15 @@ CRM Adapter (src/crm-adapter.ts)
    └── REST adapter via CRM_API_BASE_URL + CRM_API_TOKEN
 ```
 
+## Example Agency Workflow (HubSpot / GoHighLevel)
+
+- **Trigger:** An inbound form submission or email inquiry lands in your agency intake queue (HubSpot form or GoHighLevel webhook).
+- **MCP Tool Call (`qualify_lead`):** The agent calls `qualify_lead` with the lead ID to score intent, budget signals, and company fit against `MIN_QUALIFIED_SCORE`.
+- **Context Summary (`summarize_lead_context`):** For qualified leads, the agent pulls recent notes and produces a concise handoff brief for the account owner.
+- **Draft Generation (`draft_crm_followup`):** Instead of auto-sending, the agent queues a tailored follow-up draft with a deterministic status payload.
+- **Human Approval:** A team member reviews the Slack/inbox summary and clicks approve before any external email or SMS goes out.
+- **CRM Update:** Once approved, the CRM adapter logs the note and moves the HubSpot or GoHighLevel deal stage cleanly with full auditability.
+
 ## Quick Start
 
 ```bash
