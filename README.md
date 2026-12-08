@@ -62,6 +62,14 @@ Copy `.env.example` to `.env` if connecting a live CRM endpoint. By default, the
 | `CRM_API_TOKEN` | _(empty)_ | Bearer token for live CRM requests |
 | `MIN_QUALIFIED_SCORE` | `70` | Minimum score required to mark a lead qualified |
 
+## Security & Human-Approval Guardrails
+
+- **Read/Write Scoping:** Separate read-only triage tools (`qualify_lead`, `summarize_lead_context`) from write-capable operations, restricting CRM adapter tokens to the minimum required scopes.
+- **Human Approval Before CRM Mutations:** `draft_crm_followup` queues drafts for explicit human review rather than auto-sending messages or mutating live deal stages without approval.
+- **Idempotency Keys:** Attach deterministic idempotency keys (for example, derived from `leadId` and action type) to CRM write requests so retries never create duplicate notes or follow-ups.
+- **Secret Redaction:** Keep `CRM_API_TOKEN` and `.env` credentials out of logs, tool responses, and error payloads; default to `mock` mode when no live token is configured.
+- **Input & Payload Validation:** Validate tool arguments and sanitize outbound CRM payloads with typed schemas before dispatching any external REST call.
+
 ## License
 
 MIT
